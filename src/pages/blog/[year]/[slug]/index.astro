@@ -2,22 +2,34 @@
 import { getCollection, render } from 'astro:content';
 import Article from '../../../../layouts/Article.astro';
 import type { CollectionEntry } from 'astro:content';
+import { getRelated } from '../../../../lib/related';
 
 export async function getStaticPaths() {
   const entries = await getCollection('blog');
-  return entries.map((entry) => ({
-    params: { year: entry.data.year, slug: entry.data.slug },
-    props: { entry },
-  }));
+  const bySlug = new Map(entries.map((e) => [e.data.slug, e]));
+
+  return entries.map((entry) => {
+    const related = getRelated(
+      { slug: entry.data.slug, date: entry.data.date, tags: entry.data.tags ?? [] },
+      entries.map((e) => ({ slug: e.data.slug, date: e.data.date, tags: e.data.tags ?? [] })),
+      3,
+    ).map((r) => bySlug.get(r.slug)!);
+
+    return {
+      params: { year: entry.data.year, slug: entry.data.slug },
+      props: { entry, related },
+    };
+  });
 }
 
 interface Props {
   entry: CollectionEntry<'blog'>;
+  related: CollectionEntry<'blog'>[];
 }
 
-const { entry } = Astro.props;
+const { entry, related } = Astro.props;
 const { Content } = await render(entry);
 ---
-<Article entry={entry}>
+<Article entry={entry} related={related}>
   <Content />
 </Article>

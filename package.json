@@ -11,6 +11,7 @@
     "preview": "astro preview --host",
     "astro": "astro",
     "verify-urls": "tsx scripts/verify-urls.ts",
+    "test": "tsx --test src/**/*.test.ts",
     "check": "astro check"
   },
   "dependencies": {

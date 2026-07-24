@@ -1,12 +1,14 @@
 ---
 import Base from './Base.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   entry: CollectionEntry<'blog'>;
+  related?: CollectionEntry<'blog'>[];
 }
 
-const { entry } = Astro.props;
+const { entry, related = [] } = Astro.props;
 const { data } = entry;
 const url = `/blog/${data.year}/${data.slug}/`;
 const rawMdUrl = `/blog/${data.year}/${data.slug}.md`;
@@ -57,6 +59,8 @@ const disqusIdentifier = url;
         </span>
       </p>
     </footer>
+
+    <RelatedPosts related={related} />
 
     <div id="disqus_thread"></div>
     <script is:inline define:vars={{ disqusIdentifier }}>
