@@ -19,7 +19,7 @@
     "@astrojs/mdx": "^5.0.6",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.6.0",
-    "astro": "^6.3.3",
+    "astro": "^7.4.7",
     "gray-matter": "^4.0.3",
     "pagefind": "^1.5.2",
     "typescript": "^5.7.3"
