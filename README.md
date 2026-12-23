@@ -61,6 +61,12 @@ make deploy       # verify + rsync into ../ddrscott.github.io + commit
 
 `public/images/` is gitignored — it's resynced from R2 each build.
 
+## CI and dependency updates
+
+CI (`.github/workflows/ci.yml`) runs the tests and builds the site on every PR and push to `main`. It can't see `~/life`, so `LIFE_CONTENT_ROOT` points it at the made-up posts in `test/fixtures/content/`. `make verify` still needs the real content and only runs locally.
+
+Dependabot opens PRs for security fixes only, and patch and minor ones merge themselves when CI passes. Majors wait for a person. Merging doesn't publish, so fixes ship with the next `make publish`.
+
 ## Why ~/life as the canonical source
 
 - Every post is also a normal note in Scott's knowledge base

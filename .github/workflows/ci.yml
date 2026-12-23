@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # The real posts are in ~/life, so CI builds a few made-up ones.
+      LIFE_CONTENT_ROOT: ${{ github.workspace }}/test/fixtures/content
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --ignore-workspace --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec pagefind --site dist --output-subdir pagefind
+      - name: Published posts are in the build, private ones aren't
+        run: |
+          grep -q '<strong>bold</strong>' dist/blog/2026/ci-sample/index.html
+          grep -q '<table>' dist/blog/2026/ci-second-sample/index.html
+          grep -q 'CI Sample' dist/rss.xml
+          test ! -e dist/blog/2026/ci-private
+          test -f dist/pagefind/pagefind.js

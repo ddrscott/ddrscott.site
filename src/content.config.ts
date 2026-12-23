@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { lifeContentLoader } from './content/loaders/life-content';
 
-const LIFE_CONTENT_ROOT = '/Users/spierce/life/content';
+const LIFE_CONTENT_ROOT = process.env.LIFE_CONTENT_ROOT ?? '/Users/spierce/life/content';
 
 const blog = defineCollection({
   loader: lifeContentLoader({
